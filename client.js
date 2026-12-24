@@ -167,6 +167,20 @@ window.__ModuleLoader__.load({
       return out;
     }
 
+    // Earlier package names of this same plugin: keep the user's saved
+    // position of the virtual Panels entry after the package rename.
+    var LEGACY_PANEL_IDS = ['dsh-sidebar-folders', 'dsh-panel-organizer'];
+
+    function cleanOrderList(value) {
+      var cleaned = cleanIdList(value);
+      var out = [];
+      for (var i = 0; i < cleaned.length; i += 1) {
+        var id = LEGACY_PANEL_IDS.indexOf(cleaned[i]) >= 0 ? PANEL_ID : cleaned[i];
+        if (out.indexOf(id) < 0) out.push(id);
+      }
+      return out;
+    }
+
     function cloneOrder(order) {
       var out = { keep: [], cats: {} };
       if (order && Array.isArray(order.keep)) out.keep = order.keep.slice();
@@ -243,10 +257,10 @@ window.__ModuleLoader__.load({
         }
         var order = { keep: [], cats: {} };
         if (parsed.order && typeof parsed.order === 'object') {
-          order.keep = cleanIdList(parsed.order.keep);
+          order.keep = cleanOrderList(parsed.order.keep);
           if (parsed.order.cats && typeof parsed.order.cats === 'object') {
             for (var ck in parsed.order.cats) {
-              if (Object.prototype.hasOwnProperty.call(parsed.order.cats, ck)) order.cats[ck] = cleanIdList(parsed.order.cats[ck]);
+              if (Object.prototype.hasOwnProperty.call(parsed.order.cats, ck)) order.cats[ck] = cleanOrderList(parsed.order.cats[ck]);
             }
           }
         }

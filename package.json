@@ -1,6 +1,6 @@
 {
   "name": "dsh-sidebar-keeper",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "description": "Keep key entries in the DeepSeek Harness sidebar, reorder them and the Panels entry, and fold the rest into expandable, ordered category folders without disabling or removing any plugin.",
   "license": "MIT",
   "author": "noa-l7",

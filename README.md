@@ -24,7 +24,7 @@ Organize the DeepSeek Harness (DSH) left sidebar: keep the entries you use on th
 
 Requirement: DSH **>= 0.3.0-rc.5** (verified on 0.3.0-rc.5, Windows desktop, Chinese UI). The plugin is client-only; there is no build step and no install-time script.
 
-- **GitHub Release (prebuilt tarball)**: download [`dsh-sidebar-keeper-1.3.2.tgz`](https://github.com/noa-l7/dsh-sidebar-keeper/releases/download/v1.3.3/dsh-sidebar-keeper-1.3.2.tgz), then open DSH → **Plugins → Add plugin** and choose the file (or paste the URL).
+- **GitHub Release (prebuilt tarball)**: download [`dsh-sidebar-keeper-1.3.2.tgz`](https://github.com/noa-l7/dsh-sidebar-keeper/releases/download/v1.3.4/dsh-sidebar-keeper-1.3.2.tgz), then open DSH → **Plugins → Add plugin** and choose the file (or paste the URL).
 - **GitHub repository**: DSH → **Plugins → Add plugin** → paste `https://github.com/noa-l7/dsh-sidebar-keeper`.
 - **Local folder**: **Add plugin** → choose the folder containing `package.json`.
 
@@ -69,6 +69,7 @@ DSH → **Plugins** → **侧栏文件夹** (Sidebar Folders) → switch off or 
 
 ## Changelog
 
+- **1.3.4** — keep the saved position of the virtual Panels entry when loading configurations written under earlier package names (`dsh-sidebar-folders`, `dsh-panel-organizer`).
 - **1.3.3** — renamed the package, client module id, DOM markers and events from `dsh-panel-organizer` to `dsh-sidebar-keeper` to avoid colliding with the existing `Asterlyra/dsh-panel-organizer` plugin; behaviour unchanged; `localStorage` keys unchanged.
 - **1.3.2** — first public release (as `dsh-panel-organizer`, renamed in 1.3.3): MIT license, README, screenshots; package, client module id, DOM markers and events renamed from `dsh-sidebar-folders` to `dsh-panel-organizer`. `localStorage` keys keep the old `dsh.sidebar-folders.*` prefix so existing configurations carry over.
 - **1.3.1** — fix rapid consecutive operations (adding several kept entries, creating/renaming/deleting categories, reordering) saving only the last change; writes now merge with the latest saved config first.
