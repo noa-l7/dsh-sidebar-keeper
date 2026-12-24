@@ -1,5 +1,5 @@
 /**
- * Host half of dsh-panel-organizer.
+ * Host half of dsh-sidebar-keeper.
  *
  * The plugin is client-only in practice: the sidebar entry and the folder
  * page are both registered from client.js. This file only has to exist so

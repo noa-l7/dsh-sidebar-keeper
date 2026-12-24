@@ -1,12 +1,12 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-panel-organizer',
+  id: 'dsh-sidebar-keeper',
   factory: function (require) {
     var React = require('react');
     var h = React.createElement;
     var useState = React.useState;
     var useEffect = React.useEffect;
 
-    var PANEL_ID = 'dsh-panel-organizer';
+    var PANEL_ID = 'dsh-sidebar-keeper';
     // Storage keys keep the pre-rename prefix so configurations saved before
     // this public release continue to load after upgrading.
     var STORAGE_KEY = 'dsh.sidebar-folders.expanded.v1';
@@ -752,7 +752,7 @@ window.__ModuleLoader__.load({
 
         useEffect(function () {
           var style = document.createElement('style');
-          style.setAttribute('data-dsh-panel-organizer', 'hide');
+          style.setAttribute('data-dsh-sidebar-keeper', 'hide');
           var observedNav = null;
           var observer = null;
           var cachedConfig = loadConfig(isZh());
@@ -798,10 +798,10 @@ window.__ModuleLoader__.load({
             sync();
           }
 
-          window.addEventListener('dsh-panel-organizer-config', onConfigChange);
+          window.addEventListener('dsh-sidebar-keeper-config', onConfigChange);
           sync();
           return function () {
-            window.removeEventListener('dsh-panel-organizer-config', onConfigChange);
+            window.removeEventListener('dsh-sidebar-keeper-config', onConfigChange);
             if (observer) observer.disconnect();
             try { if (style.parentNode) style.remove(); } catch (e) { /* ignore */ }
           };
@@ -907,14 +907,14 @@ window.__ModuleLoader__.load({
             layout.selectPanel(item.id);
           } catch (e) {
             setError(t.fail + ' (' + item.id + ')');
-            try { console.error('[dsh-panel-organizer] failed to open panel', item.id, e); } catch (err) { /* ignore */ }
+            try { console.error('[dsh-sidebar-keeper] failed to open panel', item.id, e); } catch (err) { /* ignore */ }
           }
         }
 
         function mutateConfig(next) {
           setConfig(next);
           saveConfig(next);
-          try { window.dispatchEvent(new Event('dsh-panel-organizer-config')); } catch (e) { /* ignore */ }
+          try { window.dispatchEvent(new Event('dsh-sidebar-keeper-config')); } catch (e) { /* ignore */ }
         }
 
         // Every write starts from the latest saved config instead of this

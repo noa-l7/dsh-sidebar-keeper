@@ -1,4 +1,6 @@
-# dsh-panel-organizer
+# dsh-sidebar-keeper
+
+_(formerly dsh-panel-organizer; renamed to avoid colliding with the existing Asterlyra/dsh-panel-organizer plugin)_
 
 Organize the DeepSeek Harness (DSH) left sidebar: keep the entries you use on the left, reorder them (including the Panels entry), and fold the rest into expandable, ordered category folders — without disabling, hiding or removing any plugin.
 
@@ -22,13 +24,13 @@ Organize the DeepSeek Harness (DSH) left sidebar: keep the entries you use on th
 
 Requirement: DSH **>= 0.3.0-rc.5** (verified on 0.3.0-rc.5, Windows desktop, Chinese UI). The plugin is client-only; there is no build step and no install-time script.
 
-- **GitHub Release (prebuilt tarball)**: download [`dsh-panel-organizer-1.3.2.tgz`](https://github.com/noa-l7/dsh-panel-organizer/releases/download/v1.3.2/dsh-panel-organizer-1.3.2.tgz), then open DSH → **Plugins → Add plugin** and choose the file (or paste the URL).
-- **GitHub repository**: DSH → **Plugins → Add plugin** → paste `https://github.com/noa-l7/dsh-panel-organizer`.
+- **GitHub Release (prebuilt tarball)**: download [`dsh-sidebar-keeper-1.3.2.tgz`](https://github.com/noa-l7/dsh-sidebar-keeper/releases/download/v1.3.3/dsh-sidebar-keeper-1.3.2.tgz), then open DSH → **Plugins → Add plugin** and choose the file (or paste the URL).
+- **GitHub repository**: DSH → **Plugins → Add plugin** → paste `https://github.com/noa-l7/dsh-sidebar-keeper`.
 - **Local folder**: **Add plugin** → choose the folder containing `package.json`.
 
 After installing, the sidebar gets a **功能面板** entry. If the sidebar was already open before installing/updating, reload the window (or relaunch the desktop app) once so the new client module is loaded.
 
-> Note: this package is named `dsh-panel-organizer`. It is unrelated to the npm package `dsh-sidebar-folders` (a different, right-sidebar file browser plugin), so the two do not conflict.
+> Note: this package is named `dsh-sidebar-keeper`. It is unrelated to the npm package `dsh-sidebar-folders` (a different, right-sidebar file browser plugin), so the two do not conflict.
 
 ## Usage
 
@@ -52,7 +54,7 @@ No network requests are made, and the host-side entry (`index.js`) is an empty `
 ## How it works and reversibility
 
 - Registers the 功能面板 sidebar entry via the official `sidebar.panellist` slot and its page via the `main` slot.
-- Original sidebar rows are hidden by a small `<style>` element injected while the panel icon is mounted (marked `data-dsh-panel-organizer="hide"`). No plugin is unregistered or disabled; disabling or uninstalling this plugin immediately restores the original sidebar.
+- Original sidebar rows are hidden by a small `<style>` element injected while the panel icon is mounted (marked `data-dsh-sidebar-keeper="hide"`). No plugin is unregistered or disabled; disabling or uninstalling this plugin immediately restores the original sidebar.
 - Ordering uses CSS `order`; rows are identified by matching `button[aria-label]` text against the current UI labels. The plugin depends on the current sidebar DOM structure (`nav` rows containing `[data-slot="sidebar.panellist"]`). If DSH changes this structure, or if the UI language is not Chinese (built-in labels no longer match), hiding/ordering rules won't match and the sidebar falls back to showing all original entries — no functionality is lost.
 
 ## Disable / uninstall
@@ -67,7 +69,8 @@ DSH → **Plugins** → **侧栏文件夹** (Sidebar Folders) → switch off or 
 
 ## Changelog
 
-- **1.3.2** — first public release as `dsh-panel-organizer`: MIT license, README, screenshots; package, client module id, DOM markers and events renamed from `dsh-sidebar-folders` to `dsh-panel-organizer`. `localStorage` keys keep the old `dsh.sidebar-folders.*` prefix so existing configurations carry over.
+- **1.3.3** — renamed the package, client module id, DOM markers and events from `dsh-panel-organizer` to `dsh-sidebar-keeper` to avoid colliding with the existing `Asterlyra/dsh-panel-organizer` plugin; behaviour unchanged; `localStorage` keys unchanged.
+- **1.3.2** — first public release (as `dsh-panel-organizer`, renamed in 1.3.3): MIT license, README, screenshots; package, client module id, DOM markers and events renamed from `dsh-sidebar-folders` to `dsh-panel-organizer`. `localStorage` keys keep the old `dsh.sidebar-folders.*` prefix so existing configurations carry over.
 - **1.3.1** — fix rapid consecutive operations (adding several kept entries, creating/renaming/deleting categories, reordering) saving only the last change; writes now merge with the latest saved config first.
 - **1.3.0** — kept-entries model ("保留在侧边栏"), reorderable kept entries including 功能面板, category and member ordering, search, expand/collapse, persistent state.
 
