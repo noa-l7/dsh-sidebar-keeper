@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Sidebar Folders",
+    "description": "Keep the essentials in the left sidebar, reorder them, and fold the other global panels into expandable, ordered category folders without hiding or removing any plugin.",
+    "detail": "The sidebar shows Plugins, Plugin Market, Panels and Restart App by default, and you can change their order. The other global panels move into the Panels entry, where they are shown by category (default: Learning & Insights, Automation & Tasks, Create & Tools) with search and expand/collapse all. Under Keep in sidebar you choose which entries stay in the sidebar and reorder them with the arrows, including where the Panels entry sits; you can also reorder categories and the entries inside each category, and create, rename or delete categories. Categories, placement, order and expansion are remembered; turn this plugin off to restore the original sidebar."
+  }
+}
