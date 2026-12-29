@@ -22,9 +22,9 @@ Organize the DeepSeek Harness (DSH) left sidebar: keep the entries you use on th
 
 ## Install
 
-Requirement: DSH **>= 0.3.0-rc.5** (verified on 0.3.0-rc.5, Windows desktop, Chinese UI). The plugin is client-only; there is no build step and no install-time script.
+Requirement: DSH **>= 0.4.0-rc.2 < 0.5.0** (verified on 0.4.0-rc.2 and 0.3.0-rc.5, Windows desktop, Chinese UI). The plugin is client-only; there is no build step and no install-time script.
 
-- **GitHub Release (prebuilt tarball)**: download [`dsh-sidebar-keeper-1.3.2.tgz`](https://github.com/noa-l7/dsh-sidebar-keeper/releases/download/v1.3.4/dsh-sidebar-keeper-1.3.2.tgz), then open DSH → **Plugins → Add plugin** and choose the file (or paste the URL).
+- **GitHub Release (prebuilt tarball)**: download [`dsh-sidebar-keeper-1.3.5.tgz`](https://github.com/noa-l7/dsh-sidebar-keeper/releases/download/v1.3.5/dsh-sidebar-keeper-1.3.5.tgz), then open DSH → **Plugins → Add plugin** and choose the file (or paste the URL). On DSH 0.3.x use the `v1.3.4` release instead.
 - **GitHub repository**: DSH → **Plugins → Add plugin** → paste `https://github.com/noa-l7/dsh-sidebar-keeper`.
 - **Local folder**: **Add plugin** → choose the folder containing `package.json`.
 
@@ -59,16 +59,17 @@ No network requests are made, and the host-side entry (`index.js`) is an empty `
 
 ## Disable / uninstall
 
-DSH → **Plugins** → **侧栏文件夹** (Sidebar Folders) → switch off or uninstall.
+DSH → **Plugins** → **侧栏管家** (Sidebar Keeper) → switch off or uninstall.
 
 ## Compatibility and limitations
 
-- Verified on DSH 0.3.0-rc.5 (Windows desktop, Chinese UI). Other UI languages and newer DSH versions are untested; DOM-dependent selectors may need updates.
+- Verified on DSH 0.4.0-rc.2 and 0.3.0-rc.5 (Windows desktop, Chinese UI). The plugin declares `engines.dsh` so DSH refuses to load it with an `incompatible-version` notice after a major runtime change; a new release with an updated range (as in 1.3.5 for 0.4.0-rc.2) is then needed. Other UI languages and newer DSH versions are untested; DOM-dependent selectors may need updates.
 - Because it works by adjusting the sidebar DOM of other panels (via CSS), an official DSH API change can degrade it to the default sidebar (see above) rather than break panels.
 - After upgrading the plugin files, reload the page / relaunch the desktop app to pick up the new client bundle (Electron does not hot-reload client modules).
 
 ## Changelog
 
+- **1.3.5** — updated `engines.dsh` to `^0.4.0-rc.2` so the plugin loads on DSH 0.4.0-rc.2 (it was skipped with `incompatible-version` because it still declared `^0.3.0-rc.5`); verified on 0.4.0-rc.2 with the same sidebar DOM. Behaviour unchanged.
 - **1.3.4** — keep the saved position of the virtual Panels entry when loading configurations written under earlier package names (`dsh-sidebar-folders`, `dsh-panel-organizer`).
 - **1.3.3** — renamed the package, client module id, DOM markers and events from `dsh-panel-organizer` to `dsh-sidebar-keeper` to avoid colliding with the existing `Asterlyra/dsh-panel-organizer` plugin; behaviour unchanged; `localStorage` keys unchanged.
 - **1.3.2** — first public release (as `dsh-panel-organizer`, renamed in 1.3.3): MIT license, README, screenshots; package, client module id, DOM markers and events renamed from `dsh-sidebar-folders` to `dsh-panel-organizer`. `localStorage` keys keep the old `dsh.sidebar-folders.*` prefix so existing configurations carry over.
